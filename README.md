@@ -8,13 +8,20 @@ A small macOS menu-bar utility for two chores:
 
 Everything runs locally. The app makes no network requests and collects no data.
 
-**Status:** in App Review for the Mac App Store (US$2.99, one-time); not on sale yet. Meanwhile you can build it from source (below).
+**Status:** the Mac App Store edition is in App Review; it is not on the Mac App Store yet. The direct-download edition is on [GitHub Releases](https://github.com/shuaige121/pourtype/releases): the Mac download there is version 1.0.1, signed with a Developer ID and notarized by Apple, and GitHub currently marks it as a pre-release. You can also build it from source (below).
 
 Website: <https://shuaige121.github.io/pourtype/> · Privacy policy: [docs/privacy.html](docs/privacy.html)
 
 The shortcuts can be changed in Settings. The app is in English, Simplified Chinese, Traditional Chinese and Japanese.
 
 Guides: [website won't let you paste on a Mac](https://shuaige121.github.io/pourtype/guides/paste-blocked-mac/) · [type the clipboard as keystrokes](https://shuaige121.github.io/pourtype/guides/type-clipboard-as-keystrokes-mac/) · [copy text from an image, video or screen](https://shuaige121.github.io/pourtype/guides/copy-text-from-screen-mac/) · [简体中文](https://shuaige121.github.io/pourtype/zh-hans/guides/) · [繁體中文](https://shuaige121.github.io/pourtype/zh-hant/guides/) · [日本語](https://shuaige121.github.io/pourtype/ja/guides/)
+
+## Editions
+
+Pourtype comes in two editions.
+
+- **Mac App Store edition:** Grab text (⌘⇧C) and History. It does not type the clipboard and does not ask for Accessibility access; it asks for Screen Recording only. Typing the clipboard into a field needs Accessibility access, and Mac App Store apps may use that access only for accessibility purposes.
+- **Direct-download edition:** Type the clipboard (⌘⇧V), Grab text (⌘⇧C) and History. Download it from [GitHub Releases](https://github.com/shuaige121/pourtype/releases). It needs macOS 14 or later.
 
 ## While it types
 
@@ -32,8 +39,10 @@ In a password field macOS turns on Secure Input, which hides the keyboard from e
 
 ## Permissions
 
-- **Accessibility** — to type, and to hold the keyboard and mouse while typing (an event tap that is on only during a run; Esc, a crash or a hang all give input back).
-- **Screen Recording** — only for the box you draw with ⌘⇧C.
+- **Accessibility** (direct-download edition only) — to type, and to hold the keyboard and mouse while typing (an event tap that is on only during a run; Esc, a crash or a hang all give input back).
+- **Screen Recording** (both editions) — only for the box you draw with ⌘⇧C.
+
+The Mac App Store edition asks for Screen Recording only; it does not ask for Accessibility.
 
 ## Build
 
