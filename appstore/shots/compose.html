@@ -25,23 +25,19 @@
   .url { margin-left: 18px; flex: 1; height: 24px; border-radius: 7px; background: #fff; display: flex; align-items: center;
          justify-content: center; font-size: 12.5px; color: #6b6f85; }
   .win iframe { border: 0; display: block; width: 100%; background: #f5f6fa; }
-  .frost { position: absolute; inset: 0; backdrop-filter: blur(22px) saturate(1.35); -webkit-backdrop-filter: blur(22px) saturate(1.35); }
-  .hud { position: absolute; inset: 0; border: 0; width: 100%; height: 100%; background: transparent; }
-  .dim { position: absolute; inset: 0; background: rgba(0,0,0,.28); }
   .sel { position: absolute; outline: 1px solid rgba(255,255,255,.95); box-shadow: 0 0 0 9999px rgba(0,0,0,.28); }
   .sel .size { position: absolute; right: 0; bottom: -26px; font: 500 11px/1 ui-monospace, Menlo, monospace;
                background: rgba(0,0,0,.7); color: #fff; padding: 5px 6px; border-radius: 4px; }
   .toast { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); padding: 9px 16px; border-radius: 17px;
            background: rgba(40,40,48,.82); backdrop-filter: blur(20px); font-size: 13.5px; font-weight: 500;
            display: flex; gap: 8px; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-  .zoom { transform-origin: 0 0; }
 </style></head>
 <body>
 <h1 id="cap"></h1><div class="bar"></div>
 <div class="stage" id="stage"></div>
 <script>
 const P = new URLSearchParams(location.search);
-const SHOT = P.get('shot') || 'typing', LANG = P.get('lang') || 'en';   // en | zh | zh-Hant | ja
+const SHOT = P.get('shot') || 'grab', LANG = P.get('lang') || 'en';   // en | zh | zh-Hant | ja
 // zh-Hant and ja use the app's own translation tables, so the store shots match the app
 function table(lang) {
   if (lang !== 'ja' && lang !== 'zh-Hant') return {};
@@ -52,25 +48,15 @@ const TABLE = table(LANG);
 const tr = (en, zh) => LANG === 'en' ? en : LANG === 'zh' ? zh : (TABLE[en] ?? (LANG === 'zh-Hant' ? zh : en));
 const pick = o => o[LANG] ?? o.en;
 const T = {
-  typing: { en: 'Paste blocked? Type it.', zh: '粘贴被拦住？直接敲进去。', 'zh-Hant': '不能貼上？直接打進去。', ja: '貼り付けできない欄に、キー入力で。' },
-  speed: { en: 'Speed and rhythm, your call', zh: '速度和节奏，由你掌握', 'zh-Hant': '速度和節奏，由你掌握', ja: '速度もリズムも、思いのままに' },
   grab: { en: 'Grab text from anything you can see', zh: '看得见的文字，都能抓取', 'zh-Hant': '看得見的文字，都能擷取', ja: '画面に見える文字を、そのままテキストに' },
-  multi: { en: 'Works across multiple displays', zh: '支持多显示器', 'zh-Hant': '支援多台顯示器', ja: '複数のディスプレイに対応' },
-  history: { en: 'Everything you grabbed or typed, searchable', zh: '抓取和键入过的内容，随时搜索', 'zh-Hant': '擷取和輸入過的內容，隨時搜尋', ja: '取り込んだ文字も入力した文字も、あとから検索' },
+  history: { en: 'Everything you grabbed, searchable', zh: '抓取过的内容，随时搜索', 'zh-Hant': '擷取過的內容，隨時搜尋', ja: '取り込んだ文字を、あとから検索' },
 };
 document.documentElement.lang = LANG === 'zh' ? 'zh-Hans' : LANG;
 document.getElementById('cap').textContent = pick(T[SHOT]);
 const SAFARI = LANG === 'zh' ? 'Safari浏览器' : 'Safari';
-const MESSAGE = tr('Hi, the desk lamp from order A-20481 arrived with a cracked base.\nPhotos are attached. Could you send a replacement, or a return label?\nThanks, Alex',
-                   '你好，订单 A-20481 的台灯收到时底座有裂痕。\n照片已附上，麻烦补发一个，或者给我退货标签。\n谢谢！林晓');
 const RECEIPT = tr('Receipt R-7731 · 6 Oct 2026\nDesk lamp x1    S$ 39.90\nReturns accepted within 14 days',
                    '收据编号 R-7731 · 2026年10月6日\n桌面台灯 ×1    S$ 39.90\n退货期限：14 天内');
-const HUD_EN = { typingInto: 'Typing into', remote: 'Typing on another display into', remaining: 'Remaining', speed: 'Speed',
-  cps: 'chars/s', rhythm: 'Rhythm', steady: 'Steady', random: 'Random', stop: 'Stop', sec: 's', min: 'm', chars: 'chars',
-  wait: 'Starts when you let go', done: 'Done', stopped: 'Stopped', focus: 'Focus moved, stopped' };
-const HUD_STR = Object.fromEntries(Object.entries(HUD_EN).filter(([, en]) => TABLE[en]).map(([k, en]) => [k, TABLE[en]]));
 const graphemes = t => Array.from(new Intl.Segmenter().segment(t)).length;
-const units = Array.from(new Intl.Segmenter().segment(MESSAGE), s => s.segment);
 
 function screen(parent) {
   const s = document.createElement('div'); s.className = 'screen';
@@ -83,7 +69,7 @@ function browser(scr, x, y, w, h) {
   Object.assign(win.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
   win.innerHTML = '<div class="chrome"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span>' +
     '<span class="dot" style="background:#28c840"></span><span class="url">example-shop.test/feedback</span></div>' +
-    '<iframe src="/appstore/demo/index.html?lang=' + LANG + '" style="height:' + (h - 38) + 'px"></iframe>';
+    '<iframe src="/appstore/demo/index.html?neutral=1&lang=' + LANG + '" style="height:' + (h - 38) + 'px"></iframe>';
   scr.content.appendChild(win);
   return new Promise(r => win.querySelector('iframe').onload = () => r(win));
 }
@@ -91,60 +77,9 @@ function rectIn(scr, win, el) {           // element rect in screen coordinates
   const f = win.querySelector('iframe').getBoundingClientRect(), s = scr.getBoundingClientRect(), r = el.getBoundingClientRect();
   return { x: f.left - s.left + r.left, y: f.top - s.top + r.top, w: r.width, h: r.height };
 }
-function frost(scr, hole) {
-  const W = scr.clientWidth, H = scr.clientHeight, f = document.createElement('div'); f.className = 'frost';
-  let d = `M0 0H${W}V${H}H0Z`;
-  if (hole) { const { x, y, w, h } = hole, r = 10;
-    d += `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`; }
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}'><path fill-rule='evenodd' d='${d}'/></svg>`;
-  f.style.webkitMaskImage = f.style.maskImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
-  scr.content.appendChild(f);
-}
-function hud(scr, payload) {
-  const fr = document.createElement('iframe'); fr.className = 'hud'; fr.src = '/Resources/hud.html';
-  fr.setAttribute('allowtransparency', 'true'); scr.content.appendChild(fr);
-  return new Promise(r => fr.onload = () => { fr.contentWindow.hud.init(payload); setTimeout(() => r(fr), 700); });
-}
-async function icon(path) {
-  const b = await (await fetch(path)).blob();
-  return await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
-}
-function payload(scr, hole, i, extra = {}) {
-  return Object.assign({
-    units, preview: false, lang: LANG === 'zh' ? 'zh-Hans' : LANG, str: HUD_STR, reduceMotion: false, role: 'main', toward: { dx: 0, dy: 0 },
-    target: { app: SAFARI, title: pick({ en: 'Send feedback', zh: '提交反馈', 'zh-Hant': '提交意見回饋', ja: 'フィードバックを送信' }), field: '', icon: ICON },
-    screen: { w: scr.clientWidth, h: scr.clientHeight }, safe: { x: 0, y: 26, w: scr.clientWidth, h: scr.clientHeight - 26 },
-    hole: hole ? { ...hole, r: 10 } : null,
-    state: { i, cps: 42, rand: 0.3, eta: 4.5, held: { up: false, down: false, left: false, right: false }, nudge: 0, phase: 'typing' },
-  }, extra);
-}
-let ICON;
-async function typingScene(scr, i, extra, box = [150, 70, 860, 600]) {
-  const win = await browser(scr, ...box);
-  const doc = win.querySelector('iframe').contentDocument, ta = doc.getElementById('ta');
-  ta.value = units.slice(0, i).join('');
-  const r = rectIn(scr, win, ta), hole = { x: r.x - 8, y: r.y - 6, w: r.w + 16, h: r.h + 12 };
-  frost(scr, hole);
-  await hud(scr, payload(scr, hole, i, extra));
-  return { win, hole };
-}
 (async () => {
-  ICON = await icon('/appstore/shots/img/safari.png');
   const stage = document.getElementById('stage');
-  const i = Math.round(units.length * 0.58);
-  if (SHOT === 'typing') {
-    await typingScene(screen(stage), i);
-  } else if (SHOT === 'speed') {
-    const scr = screen(stage);
-    const { hole } = await typingScene(scr, i, {});
-    const fr = scr.querySelector('.hud');
-    fr.contentWindow.hud.update({ cps: 96, held: { up: true, down: false, left: false, right: false } });
-    // zoom on the card: the HUD places it under the field
-    const card = fr.contentDocument.getElementById('card').getBoundingClientRect();
-    const s = 1.45, cx = card.left + card.width / 2, cy = (card.top + hole.y + 120) / 2;
-    const inner = scr.content;
-    inner.style.transform = `translate(${scr.clientWidth / 2 - cx * s}px, ${scr.clientHeight / 2 - cy * s}px) scale(${s})`;
-  } else if (SHOT === 'grab') {
+  if (SHOT === 'grab') {
     const scr = screen(stage);
     const win = await browser(scr, 150, 70, 860, 600);
     const doc = win.querySelector('iframe').contentDocument;
@@ -168,12 +103,6 @@ async function typingScene(scr, i, extra, box = [150, 70, 860, 600]) {
                                borderRadius: '12px', boxShadow: '0 26px 70px rgba(0,0,0,.5)' });
     scr.content.appendChild(img);
     await new Promise(r => img.complete ? r() : (img.onload = r));
-  } else if (SHOT === 'multi') {
-    const a = screen(stage), b = screen(stage);
-    b.querySelector('.menubar').innerHTML = '';
-    await typingScene(a, i, {}, [40, 70, 568, 600]);
-    frost(b, null);
-    await hud(b, payload(b, null, i, { role: 'remote', toward: { dx: -1, dy: 0 } }));
   }
   document.body.dataset.ready = '1';
 })();

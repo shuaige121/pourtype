@@ -50,6 +50,9 @@
     ja: { h: 'フィードバックを送信', sub: 'Pourtype のスクリーンショット用デモページです。何も送信されません。', l1: 'お名前', l2: '注文番号', l3: 'メッセージ',
           n: 'この欄には貼り付けできません。', l4: '添付：レシート', b: '送信', name: '佐藤 美咲' },
   }[lang];
+  // ?neutral=1 (store shots): only name, order number and the receipt; no message field, no paste note
+  if (new URLSearchParams(location.search).has('neutral'))
+    for (const id of ['l3', 'ta', 'n']) document.getElementById(id).style.display = 'none';
   if (UI) {
     document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
     for (const [id, s] of Object.entries(UI)) if (id !== 'name') document.getElementById(id).textContent = s;

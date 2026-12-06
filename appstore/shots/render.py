@@ -10,7 +10,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 OUT = pathlib.Path(__file__).resolve().parent / "out"
-SHOTS = ["typing", "grab", "history", "speed", "multi"]
+SHOTS = ["grab", "history"]
 LANGS = {"en": "en", "zh-Hans": "zh", "zh-Hant": "zh-Hant", "ja": "ja"}   # file name -> compose.html lang
 
 langs = sys.argv[1:] or list(LANGS)
