@@ -4,9 +4,5 @@
 <dict>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
-	<!-- WKWebView needs it to start its web content process, even for the bundled hud.html.
-	     The app makes no network requests (measured 2026-10-06: without it the HUD never loads). -->
-	<key>com.apple.security.network.client</key>
-	<true/>
 </dict>
 </plist>

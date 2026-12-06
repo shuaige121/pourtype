@@ -38,9 +38,6 @@ enum Edition: Equatable {
     /// Settings › General › Let links type the clipboard.
     var linkTypingSetting: Bool { types }
 
-    /// Settings shows a Help button that opens the website.
-    var helpLink: Bool { self == .direct }
-
     /// The status item's menu, top to bottom. `plainRunning`: a run without the veil (Secure Input) is typing,
     /// which the menu can stop.
     func statusMenu(plainRunning: Bool) -> [StatusMenuEntry] {

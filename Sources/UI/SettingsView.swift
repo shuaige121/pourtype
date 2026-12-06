@@ -17,11 +17,7 @@ struct SettingsView: View {
                     }
                     Spacer()
                     Button(L.t("使用指南", "Getting Started")) { NSWorkspace.shared.open(URL(string: "pourtype://welcome")!) }
-                    #if !APPSTORE
-                    if edition.helpLink {
-                        Button(L.t("帮助", "Help")) { NSWorkspace.shared.open(URL(string: "https://shuaige121.github.io/pourtype/support.html")!) }
-                    }
-                    #endif
+                    Button(L.t("帮助", "Help")) { NSWorkspace.shared.open(URL(string: "https://shuaige121.github.io/pourtype/support.html")!) }
                 }
                 .padding(.vertical, 4)
             }

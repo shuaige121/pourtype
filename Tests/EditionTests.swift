@@ -19,7 +19,6 @@ final class EditionTests: XCTestCase {
         XCTAssertEqual(e.onboarding, [.welcome, .accessibility, .screenRecording, .practice])
         XCTAssertEqual(e.settings, [.about, .permissions, .shortcuts, .typing, .grab, .history, .general])
         XCTAssertTrue(e.linkTypingSetting)
-        XCTAssertTrue(e.helpLink)
         XCTAssertEqual(e.statusMenu(plainRunning: false),
                        [.typeClipboard, .grab, .history, .separator, .settings, .welcome, .separator, .quit])
         XCTAssertEqual(e.statusMenu(plainRunning: true),
@@ -34,7 +33,6 @@ final class EditionTests: XCTestCase {
         XCTAssertEqual(e.onboarding, [.welcome, .screenRecording])
         XCTAssertEqual(e.settings, [.about, .permissions, .shortcuts, .typingNote, .grab, .history, .general])
         XCTAssertFalse(e.linkTypingSetting)
-        XCTAssertFalse(e.helpLink)
         for running in [false, true] {
             XCTAssertEqual(e.statusMenu(plainRunning: running), [.grab, .history, .separator, .settings, .welcome, .separator, .quit])
         }
