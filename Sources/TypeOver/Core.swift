@@ -1,3 +1,5 @@
+// Typing only: not in the Mac App Store edition (see Edition.swift).
+#if !APPSTORE
 import AppKit
 import Carbon
 
@@ -245,9 +247,4 @@ final class Engine {
         done(true)
     }
 }
-
-func json(_ v: Any) -> String {
-    guard JSONSerialization.isValidJSONObject([v]),
-          let d = try? JSONSerialization.data(withJSONObject: [v]), let s = String(data: d, encoding: .utf8) else { return "null" }
-    return String(s.dropFirst().dropLast())
-}
+#endif

@@ -1,3 +1,5 @@
+// Typing only: not in the Mac App Store edition (see Edition.swift).
+#if !APPSTORE
 import AppKit
 import SwiftUI
 
@@ -162,3 +164,4 @@ private struct LearnField: NSViewRepresentable {
         }
     }
 }
+#endif

@@ -1,3 +1,5 @@
+// Typing only: not in the Mac App Store edition (see Edition.swift).
+#if !APPSTORE
 import AppKit
 import Carbon
 
@@ -384,3 +386,4 @@ final class TypeSession {
 func hudURL() -> URL {
     Bundle.main.url(forResource: "hud", withExtension: "html")!
 }
+#endif

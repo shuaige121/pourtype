@@ -1,3 +1,5 @@
+// Typing only: not in the Mac App Store edition (see Edition.swift).
+#if !APPSTORE
 import Carbon
 
 /// Timing class of a key. A unit is classed by its single UTF-16 code unit; anything longer (CJK
@@ -103,3 +105,4 @@ enum KeyGeometry {
         return nil
     }
 }
+#endif

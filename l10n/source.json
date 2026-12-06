@@ -3,42 +3,42 @@
   "en": "A shortcut is taken by another app: change it in Settings, or use the menu bar",
   "zh-Hans": "快捷键被别的 App 占用，可在设置里更换，或从菜单栏使用",
   "where": [
-   "App.swift:65"
+   "App.swift:78"
   ]
  },
  {
   "en": "Stop Typing",
   "zh-Hans": "停止输入",
   "where": [
-   "App.swift:95"
+   "App.swift:129"
   ]
  },
  {
   "en": "Type Clipboard",
   "zh-Hans": "打出剪贴板",
   "where": [
-   "App.swift:99"
+   "App.swift:132"
   ]
  },
  {
   "en": "Grab Text",
   "zh-Hans": "截图识字",
   "where": [
-   "App.swift:100"
+   "App.swift:136"
   ]
  },
  {
   "en": "History…",
   "zh-Hans": "历史记录…",
   "where": [
-   "App.swift:101"
+   "App.swift:137"
   ]
  },
  {
   "en": "Settings…",
   "zh-Hans": "设置…",
   "where": [
-   "App.swift:103",
+   "App.swift:138",
    "MainMenu.swift:14"
   ]
  },
@@ -46,250 +46,251 @@
   "en": "Getting Started…",
   "zh-Hans": "使用指南…",
   "where": [
-   "App.swift:104"
+   "App.swift:139"
   ]
  },
  {
   "en": "Quit",
   "zh-Hans": "退出",
   "where": [
-   "App.swift:106"
+   "App.swift:142"
   ]
  },
  {
   "en": "Ignored a link that asked Pourtype to type (Settings › General can allow it)",
   "zh-Hans": "已忽略一个要求打字的链接（可在「设置 › 通用」里允许）",
   "where": [
-   "App.swift:128"
+   "App.swift:176"
   ]
  },
  {
   "en": "Already typing",
   "zh-Hans": "正在输入中",
   "where": [
-   "App.swift:157",
-   "App.swift:187"
+   "App.swift:212",
+   "App.swift:242"
   ]
  },
  {
   "en": "Cannot hold the keyboard; typing without it. Esc or ⌃⌥⌘. stops",
   "zh-Hans": "无法锁定键鼠，改为直接输入；Esc 或 ⌃⌥⌘. 停止",
   "where": [
-   "App.swift:172"
+   "App.swift:227"
   ]
  },
  {
   "en": "Secure Input is on (%1$@): typing without holding input. Esc or ⌃⌥⌘. stops",
   "zh-Hans": "安全输入中（%1$@），不锁键鼠直接输入；Esc 或 ⌃⌥⌘. 停止",
   "where": [
-   "App.swift:175"
+   "App.swift:230"
   ]
  },
  {
   "en": "The clipboard has no text",
   "zh-Hans": "剪贴板里没有文字",
   "where": [
-   "App.swift:185"
+   "App.swift:240"
   ]
  },
  {
   "en": "Typing needs the Accessibility permission",
   "zh-Hans": "需要「辅助功能」权限才能打字",
   "where": [
-   "App.swift:189"
+   "App.swift:244"
   ]
  },
  {
   "en": "Click into the field to type into first",
   "zh-Hans": "先点一下要输入的地方",
   "where": [
-   "App.swift:192"
+   "App.swift:247"
   ]
  },
  {
   "en": "focus moved",
   "zh-Hans": "焦点变了",
   "where": [
-   "App.swift:199"
+   "App.swift:254"
   ]
  },
  {
   "en": "displays changed",
   "zh-Hans": "显示器有变化",
   "where": [
-   "App.swift:199"
+   "App.swift:254"
   ]
  },
  {
   "en": "Secure Input turned on",
   "zh-Hans": "进入了安全输入",
   "where": [
-   "App.swift:200"
+   "App.swift:255"
   ]
  },
  {
   "en": "the system stopped the hold",
   "zh-Hans": "系统停用了拦截",
   "where": [
-   "App.swift:200"
+   "App.swift:255"
   ]
  },
  {
   "en": "time limit",
   "zh-Hans": "超时",
   "where": [
-   "App.swift:201"
+   "App.swift:256"
   ]
  },
  {
   "en": "permission revoked",
   "zh-Hans": "权限被收回",
   "where": [
-   "App.swift:201"
+   "App.swift:256"
   ]
  },
  {
   "en": "keys were held down",
   "zh-Hans": "按键没有松开",
   "where": [
-   "App.swift:202"
+   "App.swift:257"
   ]
  },
  {
   "en": "Typed %1$@ characters in %2$@ s",
   "zh-Hans": "已输入 %1$@ 字 · %2$@ 秒",
   "where": [
-   "App.swift:210",
-   "App.swift:241"
+   "App.swift:265",
+   "App.swift:296"
   ]
  },
  {
   "en": "Stopped at %1$@/%2$@ (%3$@)",
   "zh-Hans": "停在 %1$@/%2$@（%3$@）",
   "where": [
-   "App.swift:213",
-   "App.swift:246"
+   "App.swift:268",
+   "App.swift:301"
   ]
  },
  {
   "en": "Stopped at %1$@/%2$@",
   "zh-Hans": "停在 %1$@/%2$@",
   "where": [
-   "App.swift:244"
+   "App.swift:299"
   ]
  },
  {
   "en": "Grab Text needs the Screen Recording permission",
   "zh-Hans": "需要「屏幕录制」权限才能截图识字",
   "where": [
-   "App.swift:261"
+   "App.swift:317"
   ]
  },
  {
   "en": "Recognising…",
   "zh-Hans": "正在识别…",
   "where": [
-   "App.swift:297"
+   "App.swift:353"
   ]
  },
  {
   "en": "No text found there",
   "zh-Hans": "这块区域里没有找到文字",
   "where": [
-   "App.swift:303"
+   "App.swift:359"
   ]
  },
  {
   "en": "Copied %1$@ characters, %2$@ lines",
   "zh-Hans": "已复制 %1$@ 字 · %2$@ 行",
   "where": [
-   "App.swift:310"
+   "App.swift:366"
   ]
  },
  {
   "en": "Grab failed: %1$@",
   "zh-Hans": "截图识字失败：%1$@",
   "where": [
-   "App.swift:315"
+   "App.swift:371"
   ]
  },
  {
   "en": "History",
   "zh-Hans": "历史记录",
   "where": [
-   "App.swift:325",
-   "App.swift:509",
-   "SettingsView.swift:72"
+   "App.swift:385",
+   "App.swift:603",
+   "OnboardingView.swift:247",
+   "SettingsView.swift:100"
   ]
  },
  {
   "en": "Pourtype is in the menu bar, ready",
   "zh-Hans": "Pourtype 在菜单栏里，随时可用",
   "where": [
-   "App.swift:355"
+   "App.swift:417"
   ]
  },
  {
   "en": "Settings",
   "zh-Hans": "设置",
   "where": [
-   "App.swift:367"
+   "App.swift:429"
   ]
  },
  {
   "en": "Receipt R-7731 · 6 Oct 2026\nDesk lamp x1    S$ 39.90\nReturns accepted within 14 days",
   "zh-Hans": "收据编号 R-7731 · 2026年10月6日\n桌面台灯 ×1    S$ 39.90\n退货期限：14 天内",
   "where": [
-   "App.swift:473"
+   "App.swift:561"
   ]
  },
  {
   "en": "Wi-Fi: Studio-Guest · password on the card at the front desk",
   "zh-Hans": "访客 Wi-Fi：Studio-Guest · 密码见前台卡片",
   "where": [
-   "App.swift:476"
+   "App.swift:564"
   ]
  },
  {
   "en": "Photos",
   "zh-Hans": "照片",
   "where": [
-   "App.swift:476"
+   "App.swift:564"
   ]
  },
  {
   "en": "Order A-20481: replacement requested, photos attached.",
   "zh-Hans": "订单 A-20481：已申请补发，照片已附上。",
   "where": [
-   "App.swift:477"
+   "App.swift:565"
   ]
  },
  {
   "en": "Mail",
   "zh-Hans": "邮件",
   "where": [
-   "App.swift:477"
+   "App.swift:565"
   ]
  },
  {
   "en": "Meeting moved to Thursday 3 pm, room 4B. Please bring the Q3 numbers.",
   "zh-Hans": "会议改到周四下午 3 点，4B 会议室，请带上第三季度的数据。",
   "where": [
-   "App.swift:478"
+   "App.swift:566"
   ]
  },
  {
   "en": "Preview",
   "zh-Hans": "预览",
   "where": [
-   "App.swift:478"
+   "App.swift:566"
   ]
  },
  {
   "en": "Hi, the desk lamp from order A-20481 arrived with a cracked base.\nPhotos are attached. Could you send a replacement, or a return label?\nThanks, Alex",
   "zh-Hans": "你好，订单 A-20481 的台灯收到时底座有裂痕。\n照片已附上，麻烦补发一个，或者给我退货标签。\n谢谢！林晓",
   "where": [
-   "App.swift:479"
+   "App.swift:567"
   ]
  },
  {
@@ -300,288 +301,302 @@
   ]
  },
  {
-  "en": "Copy",
-  "zh-Hans": "复制",
-  "where": [
-   "HistoryView.swift:30",
-   "HistoryView.swift:120",
-   "MainMenu.swift:26",
-   "OnboardingView.swift:306"
-  ]
- },
- {
-  "en": "Type again",
-  "zh-Hans": "再打一次",
-  "where": [
-   "HistoryView.swift:31",
-   "HistoryView.swift:124"
-  ]
- },
- {
-  "en": "Delete",
-  "zh-Hans": "删除",
-  "where": [
-   "HistoryView.swift:33",
-   "HistoryView.swift:119",
-   "MainMenu.swift:28",
-   "SettingsView.swift:106"
-  ]
- },
- {
-  "en": "Search text or app",
-  "zh-Hans": "搜索文字或 App",
-  "where": [
-   "HistoryView.swift:36"
-  ]
- },
- {
-  "en": "Nothing yet",
-  "zh-Hans": "还没有记录",
-  "where": [
-   "HistoryView.swift:40"
-  ]
- },
- {
-  "en": "Text you grab with %1$@ or type with %2$@ shows up here.",
-  "zh-Hans": "用 %1$@ 识别的文字和用 %2$@ 打出的文字会出现在这里。",
-  "where": [
-   "HistoryView.swift:41"
-  ]
- },
- {
-  "en": "Select an entry",
-  "zh-Hans": "选择一条记录",
-  "where": [
-   "HistoryView.swift:50"
-  ]
- },
- {
-  "en": "Could not delete",
-  "zh-Hans": "没能删除",
-  "where": [
-   "HistoryView.swift:54",
-   "SettingsView.swift:117"
-  ]
- },
- {
-  "en": "What could not be deleted is still in the history. %1$@",
-  "zh-Hans": "没删掉的记录仍留在历史里。%1$@",
-  "where": [
-   "HistoryView.swift:66"
-  ]
- },
- {
   "en": "Grabbed text",
   "zh-Hans": "识别的文字",
   "where": [
-   "HistoryView.swift:100"
+   "HistoryView.swift:32"
   ]
  },
  {
   "en": "Typed text",
   "zh-Hans": "打出的文字",
   "where": [
-   "HistoryView.swift:100"
+   "HistoryView.swift:33"
+  ]
+ },
+ {
+  "en": "Text",
+  "zh-Hans": "文字",
+  "where": [
+   "HistoryView.swift:33"
+  ]
+ },
+ {
+  "en": "Text you grab with %1$@ or type with %2$@ shows up here.",
+  "zh-Hans": "用 %1$@ 识别的文字和用 %2$@ 打出的文字会出现在这里。",
+  "where": [
+   "HistoryView.swift:39"
+  ]
+ },
+ {
+  "en": "Text you grab with %1$@ shows up here.",
+  "zh-Hans": "用 %1$@ 识别的文字会出现在这里。",
+  "where": [
+   "HistoryView.swift:42"
+  ]
+ },
+ {
+  "en": "Copy",
+  "zh-Hans": "复制",
+  "where": [
+   "HistoryView.swift:53",
+   "HistoryView.swift:144",
+   "MainMenu.swift:26",
+   "OnboardingView.swift:382"
+  ]
+ },
+ {
+  "en": "Type again",
+  "zh-Hans": "再打一次",
+  "where": [
+   "HistoryView.swift:54",
+   "HistoryView.swift:149"
+  ]
+ },
+ {
+  "en": "Delete",
+  "zh-Hans": "删除",
+  "where": [
+   "HistoryView.swift:56",
+   "HistoryView.swift:143",
+   "MainMenu.swift:28",
+   "SettingsView.swift:140"
+  ]
+ },
+ {
+  "en": "Search text or app",
+  "zh-Hans": "搜索文字或 App",
+  "where": [
+   "HistoryView.swift:59"
+  ]
+ },
+ {
+  "en": "Nothing yet",
+  "zh-Hans": "还没有记录",
+  "where": [
+   "HistoryView.swift:63"
+  ]
+ },
+ {
+  "en": "Select an entry",
+  "zh-Hans": "选择一条记录",
+  "where": [
+   "HistoryView.swift:71"
+  ]
+ },
+ {
+  "en": "Could not delete",
+  "zh-Hans": "没能删除",
+  "where": [
+   "HistoryView.swift:75",
+   "SettingsView.swift:153"
+  ]
+ },
+ {
+  "en": "What could not be deleted is still in the history. %1$@",
+  "zh-Hans": "没删掉的记录仍留在历史里。%1$@",
+  "where": [
+   "HistoryView.swift:87"
   ]
  },
  {
   "en": "chars",
   "zh-Hans": "字",
   "where": [
-   "HistoryView.swift:104",
-   "Overlay.swift:241"
+   "HistoryView.swift:127",
+   "Overlay.swift:248"
   ]
  },
  {
   "en": "Typing into",
   "zh-Hans": "正在输入到",
   "where": [
-   "Overlay.swift:230"
+   "Overlay.swift:237"
   ]
  },
  {
   "en": "Typing on another display into",
   "zh-Hans": "正在另一块屏幕上输入到",
   "where": [
-   "Overlay.swift:231"
+   "Overlay.swift:238"
   ]
  },
  {
   "en": "Remaining",
   "zh-Hans": "预计剩余",
   "where": [
-   "Overlay.swift:232"
+   "Overlay.swift:239"
   ]
  },
  {
   "en": "Speed",
   "zh-Hans": "速度",
   "where": [
-   "Overlay.swift:233"
+   "Overlay.swift:240"
   ]
  },
  {
   "en": "chars/s",
   "zh-Hans": "字/秒",
   "where": [
-   "Overlay.swift:234",
-   "SettingsView.swift:43"
+   "Overlay.swift:241",
+   "SettingsView.swift:69"
   ]
  },
  {
   "en": "Rhythm",
   "zh-Hans": "节奏",
   "where": [
-   "Overlay.swift:235"
+   "Overlay.swift:242"
   ]
  },
  {
   "en": "Steady",
   "zh-Hans": "平稳",
   "where": [
-   "Overlay.swift:236",
-   "SettingsView.swift:49"
+   "Overlay.swift:243",
+   "SettingsView.swift:75"
   ]
  },
  {
   "en": "Random",
   "zh-Hans": "随机",
   "where": [
-   "Overlay.swift:237",
-   "SettingsView.swift:51"
+   "Overlay.swift:244",
+   "SettingsView.swift:77"
   ]
  },
  {
   "en": "Stop",
   "zh-Hans": "停止",
   "where": [
-   "Overlay.swift:238"
+   "Overlay.swift:245"
   ]
  },
  {
   "en": "s",
   "zh-Hans": "秒",
   "where": [
-   "Overlay.swift:239"
+   "Overlay.swift:246"
   ]
  },
  {
   "en": "m",
   "zh-Hans": "分",
   "where": [
-   "Overlay.swift:240"
+   "Overlay.swift:247"
   ]
  },
  {
   "en": "Starts when you let go",
   "zh-Hans": "松开按键后开始",
   "where": [
-   "Overlay.swift:242"
+   "Overlay.swift:249"
   ]
  },
  {
   "en": "Done",
   "zh-Hans": "已完成",
   "where": [
-   "Overlay.swift:243"
+   "Overlay.swift:250"
   ]
  },
  {
   "en": "Stopped",
   "zh-Hans": "已停止",
   "where": [
-   "Overlay.swift:244"
+   "Overlay.swift:251"
   ]
  },
  {
   "en": "Focus moved, stopped",
   "zh-Hans": "焦点变了，已停止",
   "where": [
-   "Overlay.swift:245"
+   "Overlay.swift:252"
   ]
  },
  {
   "en": "the lock screen",
   "zh-Hans": "锁屏界面",
   "where": [
-   "Target.swift:139"
+   "Target.swift:136"
   ]
  },
  {
   "en": "an unknown app",
   "zh-Hans": "未知程序",
   "where": [
-   "Target.swift:140"
+   "Target.swift:137"
   ]
  },
  {
   "en": "Could not save: %1$@",
   "zh-Hans": "保存失败：%1$@",
   "where": [
-   "LearnTypingView.swift:36"
+   "LearnTypingView.swift:38"
   ]
  },
  {
   "en": "Learn my typing",
   "zh-Hans": "学习我的打字习惯",
   "where": [
-   "LearnTypingView.swift:55"
+   "LearnTypingView.swift:57"
   ]
  },
  {
   "en": "Type the English passage below into the box at your usual pace. Fix mistakes as you normally would. Switch to an English input source (such as ABC) first.",
   "zh-Hans": "用平时的速度，把下面这段英文照着打进框里。打错了就照常改。请先切换到英文输入法（比如 ABC）。",
   "where": [
-   "LearnTypingView.swift:56"
+   "LearnTypingView.swift:58"
   ]
  },
  {
   "en": "%1$@ of %2$@ characters typed",
   "zh-Hans": "已打 %1$@ / %2$@ 字",
   "where": [
-   "LearnTypingView.swift:66"
+   "LearnTypingView.swift:68"
   ]
  },
  {
   "en": "Ready to save.",
   "zh-Hans": "可以保存了。",
   "where": [
-   "LearnTypingView.swift:69"
+   "LearnTypingView.swift:71"
   ]
  },
  {
   "en": "You can save once most of the passage is typed.",
   "zh-Hans": "打完大部分就可以保存。",
   "where": [
-   "LearnTypingView.swift:69"
+   "LearnTypingView.swift:71"
   ]
  },
  {
   "en": "Only keys pressed in this box are measured: how long each key is held and the time between keys. Save keeps only summary numbers on this Mac: not the text you type, and not the raw timings.",
   "zh-Hans": "只记录在这个框里按下的键：每个键按了多久、键与键之间隔了多久。保存时只把这些时间的统计数字存在这台 Mac 上，不保存你打的字，也不保存原始记录。",
   "where": [
-   "LearnTypingView.swift:72"
+   "LearnTypingView.swift:74"
   ]
  },
  {
   "en": "Start over",
   "zh-Hans": "重新开始",
   "where": [
-   "LearnTypingView.swift:78"
+   "LearnTypingView.swift:80"
   ]
  },
  {
   "en": "Discard",
   "zh-Hans": "放弃",
   "where": [
-   "LearnTypingView.swift:80"
+   "LearnTypingView.swift:82"
   ]
  },
  {
   "en": "Save",
   "zh-Hans": "保存",
   "where": [
-   "LearnTypingView.swift:82"
+   "LearnTypingView.swift:84"
   ]
  },
  {
@@ -679,78 +694,96 @@
   "en": "Hello! Pourtype typed this — it was not pasted.",
   "zh-Hans": "你好！这段文字是用 Pourtype 打出来的，不是粘贴的。",
   "where": [
-   "OnboardingView.swift:21"
+   "OnboardingView.swift:34"
   ]
  },
  {
   "en": "Let Pourtype press keys for you",
   "zh-Hans": "允许 Pourtype 替你按键",
   "where": [
-   "OnboardingView.swift:69"
+   "OnboardingView.swift:95"
   ]
  },
  {
   "en": "Pourtype types for you key by key, and holds the keyboard and mouse while it types so nothing lands in the wrong place. macOS asks you to allow this once.",
   "zh-Hans": "Pourtype 要替你一个键一个键地打字，并在打字时暂时锁住键盘鼠标，防止打到别的地方。macOS 需要你亲手允许一次。",
   "where": [
-   "OnboardingView.swift:70"
+   "OnboardingView.swift:96"
   ]
  },
  {
   "en": "Accessibility",
   "zh-Hans": "辅助功能（无障碍）",
   "where": [
-   "OnboardingView.swift:72",
-   "SettingsView.swift:23"
+   "OnboardingView.swift:98",
+   "SettingsView.swift:31"
   ]
  },
  {
   "en": "Switched on but still shown as off? Turn Pourtype's switch off and on again. If that fails, select Pourtype in the list, click −, then use the button above again.",
   "zh-Hans": "开关已经打开却还显示没开？把 Pourtype 的开关关掉再打开一次；还不行就在列表里选中 Pourtype，点「−」删掉，再回来点上面的按钮。",
   "where": [
-   "OnboardingView.swift:75"
+   "OnboardingView.swift:101"
   ]
  },
  {
   "en": "Let Pourtype read the area you select",
   "zh-Hans": "允许 Pourtype 读取你框选的区域",
   "where": [
-   "OnboardingView.swift:80"
+   "OnboardingView.swift:108"
   ]
  },
  {
   "en": "Only when you press %1$@ and drag a box, Pourtype reads that area to recognise the text. It happens on your Mac; nothing is uploaded.",
   "zh-Hans": "只在你按 %1$@ 框选时，读取框里那一小块画面来识别文字。识别在本机完成，不上传。",
   "where": [
-   "OnboardingView.swift:81"
+   "OnboardingView.swift:109"
   ]
  },
  {
   "en": "Screen & System Audio Recording",
   "zh-Hans": "录屏与系统录音",
   "where": [
-   "OnboardingView.swift:84"
+   "OnboardingView.swift:112"
   ]
  },
  {
   "en": "After you switch it on, macOS offers to Quit & Reopen Pourtype. Click it; this guide comes back to this step.",
   "zh-Hans": "打开开关后，macOS 会提示「退出并重新打开」，点它就行，Pourtype 会回到这一步。",
   "where": [
-   "OnboardingView.swift:87"
+   "OnboardingView.swift:115"
+  ]
+ },
+ {
+  "en": "Start using Pourtype",
+  "zh-Hans": "开始使用",
+  "where": [
+   "OnboardingView.swift:118",
+   "OnboardingView.swift:417"
+  ]
+ },
+ {
+  "en": "Next",
+  "zh-Hans": "下一步",
+  "where": [
+   "OnboardingView.swift:118",
+   "OnboardingView.swift:261",
+   "OnboardingView.swift:289"
   ]
  },
  {
   "en": "Type your clipboard into fields that block paste,\nand grab any text you can see on screen.",
   "zh-Hans": "把剪贴板「打」进禁止粘贴的输入框，\n也能把屏幕上看得见的文字抓下来。",
   "where": [
-   "OnboardingView.swift:173"
+   "OnboardingView.swift:209"
   ]
  },
  {
   "en": "Type the clipboard",
   "zh-Hans": "打出剪贴板",
   "where": [
-   "OnboardingView.swift:177",
+   "OnboardingView.swift:213",
+   "SettingsView.swift:51",
    "Shortcuts.swift:60"
   ]
  },
@@ -758,15 +791,16 @@
   "en": "Copy, click where it should go, press the shortcut. It types it for you. Esc stops.",
   "zh-Hans": "先复制，点一下要输入的地方，按下快捷键，它替你一个字一个字地打进去。按 Esc 随时停。",
   "where": [
-   "OnboardingView.swift:178"
+   "OnboardingView.swift:214"
   ]
  },
  {
   "en": "Grab text",
   "zh-Hans": "截图识字",
   "where": [
-   "OnboardingView.swift:181",
-   "SettingsView.swift:68",
+   "OnboardingView.swift:217",
+   "OnboardingView.swift:243",
+   "SettingsView.swift:96",
    "Shortcuts.swift:61"
   ]
  },
@@ -774,420 +808,463 @@
   "en": "Drag a box; the text inside is recognised and copied — from images, PDFs, videos.",
   "zh-Hans": "拖一个框，框里的中英文自动识别并复制，图片、PDF、视频里的字都行。",
   "where": [
-   "OnboardingView.swift:182"
+   "OnboardingView.swift:218"
   ]
  },
  {
   "en": "Everything stays on your Mac. No network, no data collected.",
   "zh-Hans": "全部在你的 Mac 上完成，不联网、不收集任何数据。",
   "where": [
-   "OnboardingView.swift:188"
+   "OnboardingView.swift:224",
+   "OnboardingView.swift:255"
   ]
  },
  {
   "en": "Set up (about 1 minute)",
   "zh-Hans": "开始设置（约 1 分钟）",
   "where": [
-   "OnboardingView.swift:191"
+   "OnboardingView.swift:227"
+  ]
+ },
+ {
+  "en": "Drag a box anywhere on screen and copy the text inside.",
+  "zh-Hans": "在屏幕上任意位置拖一个框，复制框里的文字。",
+  "where": [
+   "OnboardingView.swift:239"
+  ]
+ },
+ {
+  "en": "Drag a box; the text inside is recognised on this Mac with Apple's Vision framework and copied to the clipboard. Languages: Simplified Chinese, Traditional Chinese, English, Japanese.",
+  "zh-Hans": "拖一个框，框里的文字用 Apple 的 Vision 框架在这台 Mac 上识别，并复制到剪贴板。支持简体中文、繁体中文、英文、日文。",
+  "where": [
+   "OnboardingView.swift:244"
+  ]
+ },
+ {
+  "en": "Every grab is kept in a local, searchable history, ready to copy again.",
+  "zh-Hans": "每次识别的文字都保存在本机可搜索的历史记录里，随时可以再复制。",
+  "where": [
+   "OnboardingView.swift:248"
+  ]
+ },
+ {
+  "en": "You can change the shortcut in Settings.",
+  "zh-Hans": "快捷键可以在设置里更换。",
+  "where": [
+   "OnboardingView.swift:257"
   ]
  },
  {
   "en": "Step %1$@ of 2",
   "zh-Hans": "第 %1$@ 步，共 2 步",
   "where": [
-   "OnboardingView.swift:224"
+   "OnboardingView.swift:296"
   ]
  },
  {
   "en": "In the %1$@ list that opens:",
   "zh-Hans": "在打开的「%1$@」列表里：",
   "where": [
-   "OnboardingView.swift:233"
+   "OnboardingView.swift:308"
   ]
  },
  {
   "en": "← switch this on",
   "zh-Hans": "← 打开这个开关",
   "where": [
-   "OnboardingView.swift:243"
+   "OnboardingView.swift:318"
   ]
  },
  {
   "en": "macOS may ask for your Mac password or Touch ID.",
   "zh-Hans": "可能需要输入 Mac 的开机密码或按一下指纹。",
   "where": [
-   "OnboardingView.swift:248"
-  ]
- },
- {
-  "en": "Next",
-  "zh-Hans": "下一步",
-  "where": [
-   "OnboardingView.swift:256"
+   "OnboardingView.swift:323"
   ]
  },
  {
   "en": "Open System Settings",
   "zh-Hans": "打开系统设置",
   "where": [
-   "OnboardingView.swift:258"
+   "OnboardingView.swift:333"
   ]
  },
  {
   "en": "Hide",
   "zh-Hans": "收起",
   "where": [
-   "OnboardingView.swift:259"
+   "OnboardingView.swift:334"
   ]
  },
  {
   "en": "Switched on but still shown as off?",
   "zh-Hans": "打开了还是显示没开？",
   "where": [
-   "OnboardingView.swift:259"
+   "OnboardingView.swift:334"
   ]
  },
  {
   "en": "Allowed",
   "zh-Hans": "已允许",
   "where": [
-   "OnboardingView.swift:282"
+   "OnboardingView.swift:357"
   ]
  },
  {
   "en": "Not yet allowed · turns green by itself once you do",
   "zh-Hans": "还没允许 · 允许后这里会自动变绿",
   "where": [
-   "OnboardingView.swift:282"
+   "OnboardingView.swift:357"
   ]
  },
  {
   "en": "Try it",
   "zh-Hans": "试一下",
   "where": [
-   "OnboardingView.swift:297"
+   "OnboardingView.swift:373"
   ]
  },
  {
   "en": "Copy this text:",
   "zh-Hans": "复制这段文字：",
   "where": [
-   "OnboardingView.swift:302"
+   "OnboardingView.swift:378"
   ]
  },
  {
   "en": "Copied",
   "zh-Hans": "已复制",
   "where": [
-   "OnboardingView.swift:306"
+   "OnboardingView.swift:382"
   ]
  },
  {
   "en": "Click the box below (it blocks paste), then press",
   "zh-Hans": "点一下下面的输入框（它禁止粘贴），然后按",
   "where": [
-   "OnboardingView.swift:319"
+   "OnboardingView.swift:395"
   ]
  },
  {
   "en": "It worked. Use it the same way anywhere paste is blocked.",
   "zh-Hans": "成功了！以后在任何禁止粘贴的地方都这样用。",
   "where": [
-   "OnboardingView.swift:333"
+   "OnboardingView.swift:409"
   ]
  },
  {
   "en": "While it types: Esc stops, hold ↑ ↓ to change speed.",
   "zh-Hans": "打字时按 Esc 可以随时停；按住 ↑ ↓ 调速度。",
   "where": [
-   "OnboardingView.swift:337"
-  ]
- },
- {
-  "en": "Start using Pourtype",
-  "zh-Hans": "开始使用",
-  "where": [
-   "OnboardingView.swift:341"
+   "OnboardingView.swift:413"
   ]
  },
  {
   "en": "Skip and start",
   "zh-Hans": "跳过，开始使用",
   "where": [
-   "OnboardingView.swift:341"
+   "OnboardingView.swift:417"
   ]
  },
  {
   "en": "Pourtype lives in the menu bar at the top of the screen.",
   "zh-Hans": "Pourtype 住在屏幕顶部的菜单栏里。",
   "where": [
-   "OnboardingView.swift:343"
+   "OnboardingView.swift:419"
   ]
  },
  {
   "en": "Version ",
   "zh-Hans": "版本 ",
   "where": [
-   "SettingsView.swift:13"
+   "SettingsView.swift:15"
   ]
  },
  {
   "en": "Getting Started",
   "zh-Hans": "使用指南",
   "where": [
-   "SettingsView.swift:17"
+   "SettingsView.swift:19"
   ]
  },
  {
   "en": "Help",
   "zh-Hans": "帮助",
   "where": [
-   "SettingsView.swift:18"
+   "SettingsView.swift:22"
   ]
  },
  {
   "en": "Permissions",
   "zh-Hans": "权限",
   "where": [
-   "SettingsView.swift:22"
+   "SettingsView.swift:28"
   ]
  },
  {
   "en": "To type, and to hold the keyboard and mouse while it types.",
   "zh-Hans": "用来打字，并在打字时暂时锁住键盘和鼠标。",
   "where": [
-   "SettingsView.swift:24"
+   "SettingsView.swift:32"
   ]
  },
  {
   "en": "Screen Recording",
   "zh-Hans": "屏幕录制",
   "where": [
-   "SettingsView.swift:27"
+   "SettingsView.swift:37"
   ]
  },
  {
   "en": "Only for the area you select with %1$@.",
   "zh-Hans": "只在 %1$@ 截取你框选的区域时使用。",
   "where": [
-   "SettingsView.swift:28"
+   "SettingsView.swift:38"
   ]
  },
  {
   "en": "Shortcuts",
   "zh-Hans": "快捷键",
   "where": [
-   "SettingsView.swift:32"
+   "SettingsView.swift:42"
   ]
  },
  {
   "en": "Click a shortcut to change it. While typing: ↑↓ speed, ←→ rhythm, Esc stops.",
   "zh-Hans": "点击快捷键可以更换。打字时：↑↓ 调速度，←→ 调节奏，Esc 停止。",
   "where": [
-   "SettingsView.swift:36"
+   "SettingsView.swift:46"
+  ]
+ },
+ {
+  "en": "Click the shortcut to change it.",
+  "zh-Hans": "点击快捷键可以更换。",
+  "where": [
+   "SettingsView.swift:47"
+  ]
+ },
+ {
+  "en": "Typing the clipboard into a field needs Accessibility access. Mac App Store apps may use that access only for accessibility purposes, so this edition does not include typing. The direct-download edition of Pourtype does.",
+  "zh-Hans": "把剪贴板内容打进输入框需要辅助功能权限。Mac App Store 上的 App 只能把这项权限用于无障碍用途，所以这个版本不含打字功能；Pourtype 的直接下载版包含。",
+  "where": [
+   "SettingsView.swift:52"
+  ]
+ },
+ {
+  "en": "Open the Pourtype Website",
+  "zh-Hans": "打开 Pourtype 网站",
+  "where": [
+   "SettingsView.swift:57"
   ]
  },
  {
   "en": "Typing",
   "zh-Hans": "打字",
   "where": [
-   "SettingsView.swift:39"
+   "SettingsView.swift:65"
   ]
  },
  {
   "en": "Default speed",
   "zh-Hans": "默认速度",
   "where": [
-   "SettingsView.swift:40"
+   "SettingsView.swift:66"
   ]
  },
  {
   "en": "Default rhythm",
   "zh-Hans": "默认节奏",
   "where": [
-   "SettingsView.swift:47"
+   "SettingsView.swift:73"
   ]
  },
  {
   "en": "Type at my own pace",
   "zh-Hans": "按我自己的节奏打字",
   "where": [
-   "SettingsView.swift:54"
+   "SettingsView.swift:80"
   ]
  },
  {
   "en": "Delete…",
   "zh-Hans": "删除…",
   "where": [
-   "SettingsView.swift:61"
+   "SettingsView.swift:87"
   ]
  },
  {
   "en": "Learn my typing…",
   "zh-Hans": "学习我的打字习惯…",
   "where": [
-   "SettingsView.swift:63"
+   "SettingsView.swift:89"
   ]
  },
  {
   "en": "Learn again…",
   "zh-Hans": "重新学习…",
   "where": [
-   "SettingsView.swift:63"
+   "SettingsView.swift:89"
   ]
  },
  {
   "en": "Half-width punctuation after Latin text",
   "zh-Hans": "英文和数字后的全角标点改成半角",
   "where": [
-   "SettingsView.swift:69"
+   "SettingsView.swift:97"
   ]
  },
  {
   "en": "Keep the screenshot in history",
   "zh-Hans": "在历史里保留截图",
   "where": [
-   "SettingsView.swift:70"
+   "SettingsView.swift:98"
   ]
  },
  {
   "en": "Keep grabbed and typed text",
   "zh-Hans": "记录识别和打出的文字",
   "where": [
-   "SettingsView.swift:73"
+   "SettingsView.swift:101"
+  ]
+ },
+ {
+  "en": "Keep grabbed text",
+  "zh-Hans": "记录识别的文字",
+  "where": [
+   "SettingsView.swift:101"
   ]
  },
  {
   "en": "Keep for",
   "zh-Hans": "保留",
   "where": [
-   "SettingsView.swift:74"
+   "SettingsView.swift:103"
   ]
  },
  {
   "en": "7 days",
   "zh-Hans": "7 天",
   "where": [
-   "SettingsView.swift:75"
+   "SettingsView.swift:104"
   ]
  },
  {
   "en": "30 days",
   "zh-Hans": "30 天",
   "where": [
-   "SettingsView.swift:76"
+   "SettingsView.swift:105"
   ]
  },
  {
   "en": "90 days",
   "zh-Hans": "90 天",
   "where": [
-   "SettingsView.swift:77"
+   "SettingsView.swift:106"
   ]
  },
  {
   "en": "1 year",
   "zh-Hans": "1 年",
   "where": [
-   "SettingsView.swift:78"
+   "SettingsView.swift:107"
   ]
  },
  {
   "en": "Stored on this Mac only. Nothing leaves it.",
   "zh-Hans": "只存在这台 Mac 上，不联网。",
   "where": [
-   "SettingsView.swift:81"
+   "SettingsView.swift:110"
   ]
  },
  {
   "en": "Clear History…",
   "zh-Hans": "清空历史…",
   "where": [
-   "SettingsView.swift:84"
+   "SettingsView.swift:113"
   ]
  },
  {
   "en": "General",
   "zh-Hans": "通用",
   "where": [
-   "SettingsView.swift:87"
+   "SettingsView.swift:116"
   ]
  },
  {
   "en": "Launch at login",
   "zh-Hans": "登录时启动",
   "where": [
-   "SettingsView.swift:88"
+   "SettingsView.swift:117"
   ]
  },
  {
   "en": "Let links type the clipboard",
   "zh-Hans": "允许链接打出剪贴板",
   "where": [
-   "SettingsView.swift:90"
+   "SettingsView.swift:121"
   ]
  },
  {
   "en": "For scripts that open pourtype://type. When on, any app or web page can make Pourtype type what you copied.",
   "zh-Hans": "给打开 pourtype://type 的脚本用。打开后，任何 App 或网页都能让 Pourtype 打出你复制的内容。",
   "where": [
-   "SettingsView.swift:91"
+   "SettingsView.swift:122"
   ]
  },
  {
   "en": "Delete your learned typing?",
   "zh-Hans": "删除学到的打字习惯？",
   "where": [
-   "SettingsView.swift:105"
+   "SettingsView.swift:139"
   ]
  },
  {
   "en": "Pourtype goes back to the default speed and rhythm above.",
   "zh-Hans": "之后按上面的默认速度和节奏打字。",
   "where": [
-   "SettingsView.swift:108"
+   "SettingsView.swift:142"
   ]
  },
  {
   "en": "Clear all history?",
   "zh-Hans": "清空全部历史记录？",
   "where": [
-   "SettingsView.swift:110"
+   "SettingsView.swift:145"
   ]
  },
  {
   "en": "Clear",
   "zh-Hans": "清空",
   "where": [
-   "SettingsView.swift:111"
+   "SettingsView.swift:146"
   ]
  },
  {
   "en": "Texts and screenshots are deleted and cannot be restored.",
   "zh-Hans": "文字和截图都会删除，无法恢复。",
   "where": [
-   "SettingsView.swift:115"
+   "SettingsView.swift:151"
   ]
  },
  {
   "en": "Grant…",
   "zh-Hans": "授权…",
   "where": [
-   "SettingsView.swift:135"
+   "SettingsView.swift:171"
   ]
  },
  {
   "en": "Type a short passage once and Pourtype learns your speed and rhythm.",
   "zh-Hans": "先照着一段文字打一遍，Pourtype 会学会你的速度和节奏。",
   "where": [
-   "SettingsView.swift:188"
+   "SettingsView.swift:243"
   ]
  },
  {
   "en": "Learned on %1$@. When on, Pourtype types at your speed and rhythm instead of the defaults above; ↑↓ and ←→ still adjust each run.",
   "zh-Hans": "已于 %1$@ 学习。打开后按你的速度和节奏打字，不用上面的默认值；打字时 ↑↓ ←→ 照样可以调。",
   "where": [
-   "SettingsView.swift:191"
+   "SettingsView.swift:246"
   ]
  },
  {

@@ -1,3 +1,5 @@
+// Typing only: not in the Mac App Store edition (see Edition.swift).
+#if !APPSTORE
 import AppKit
 import Carbon
 
@@ -155,3 +157,4 @@ final class PlainSession {
         onFinish(r)
     }
 }
+#endif

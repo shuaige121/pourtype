@@ -1,3 +1,5 @@
+// Typing only: not in the Mac App Store edition (see Edition.swift).
+#if !APPSTORE
 import Foundation
 
 /// One keystroke recorded in Learn my typing. In memory only, never written. It holds the key's class, its
@@ -49,3 +51,4 @@ final class RawCalibration {
         if typo.latencyMs > 0 { typos.append(typo) }
     }
 }
+#endif

@@ -1,3 +1,5 @@
+// Typing only: not in the Mac App Store edition (see Edition.swift).
+#if !APPSTORE
 import AppKit
 import WebKit
 
@@ -250,3 +252,4 @@ func hudStrings() -> [String: String] {
         "focus": L.t("焦点变了，已停止", "Focus moved, stopped"),
     ]
 }
+#endif

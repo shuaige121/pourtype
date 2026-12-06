@@ -5,22 +5,39 @@ import SwiftUI
 // permissions one at a time (with live status, so nobody has to guess whether it worked),
 // and a practice field that blocks paste. The step survives a relaunch, because granting
 // Screen Recording asks the user to quit and reopen the app.
+// The Mac App Store edition (no typing) has only the welcome and the Screen Recording step.
 
 final class OnboardingModel: ObservableObject {
-    @Published var step: Int { didSet { UserDefaults.standard.set(step, forKey: "onboarding.step") } }
-    @Published var accessibility = Permissions.accessibility
+    /// Index into `steps`.
+    @Published var step: Int { didSet { defaults.set(step, forKey: "onboarding.step") } }
+    @Published var accessibility = false
     @Published var screenRecording = Permissions.screenRecording
-    @Published var practice = ""
     @Published var showHelp = false
+    let edition: Edition
+    let steps: [OnboardingStep]
+    #if !APPSTORE
+    @Published var practice = ""
     let sample: String
+    #endif
     var onFinish: () -> Void = {}
     private var timer: Timer?
+    private let defaults: UserDefaults
 
-    init() {
-        step = min(max(UserDefaults.standard.integer(forKey: "onboarding.step"), 0), 3)
+    /// defaults: where the step and "done" are kept (tests pass their own).
+    init(edition: Edition = .current, defaults: UserDefaults = .standard) {
+        self.edition = edition
+        self.defaults = defaults
+        steps = edition.onboarding
+        step = min(max(defaults.integer(forKey: "onboarding.step"), 0), steps.count - 1)
+        #if !APPSTORE
+        accessibility = Permissions.accessibility
         sample = L.t("你好！这段文字是用 Pourtype 打出来的，不是粘贴的。", "Hello! Pourtype typed this — it was not pasted.")
+        #endif
         timer = Timer.scheduledTimer(withTimeInterval: 0.8, repeats: true) { [weak self] _ in self?.refresh() }
     }
+
+    var current: OnboardingStep { steps[min(max(step, 0), steps.count - 1)] }
+    var isLast: Bool { step >= steps.count - 1 }
     deinit { timer?.invalidate() }
 
     /// For offscreen renders: freeze the shown permission state.
@@ -29,26 +46,32 @@ final class OnboardingModel: ObservableObject {
         accessibility = a; screenRecording = s
     }
 
+    /// A permission granted on its own step moves on to the next step (not past the last one).
     func refresh() {
-        let a = Permissions.accessibility, s = Permissions.screenRecording
-        if a != accessibility { accessibility = a; if a && step == 1 { advance(after: 0.9) } }
-        if s != screenRecording { screenRecording = s; if s && step == 2 { advance(after: 0.9) } }
+        #if !APPSTORE
+        let a = Permissions.accessibility
+        if a != accessibility { accessibility = a; if a && current == .accessibility && !isLast { advance(after: 0.9) } }
+        #endif
+        let s = Permissions.screenRecording
+        if s != screenRecording { screenRecording = s; if s && current == .screenRecording && !isLast { advance(after: 0.9) } }
     }
 
     func advance(after delay: Double = 0) {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-            withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) { self.step = min(self.step + 1, 3) }
+            withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) { self.step = min(self.step + 1, self.steps.count - 1) }
         }
     }
 
+    #if !APPSTORE
     var practiceDone: Bool {
         let a = practice.trimmingCharacters(in: .whitespacesAndNewlines), b = sample.trimmingCharacters(in: .whitespacesAndNewlines)
         return !a.isEmpty && a == b
     }
+    #endif
 
     func finish() {
-        UserDefaults.standard.set(true, forKey: "onboarding.done")
-        UserDefaults.standard.set(0, forKey: "onboarding.step")
+        defaults.set(true, forKey: "onboarding.done")
+        defaults.set(0, forKey: "onboarding.step")
         timer?.invalidate()
         onFinish()
     }
@@ -62,9 +85,12 @@ struct OnboardingView: View {
             Backdrop()
             VStack(spacing: 0) {
                 Group {
-                    switch model.step {
-                    case 0: Welcome(next: { model.advance() })
-                    case 1: PermissionStep(
+                    switch model.current {
+                    case .welcome: Welcome(edition: model.edition, next: { model.advance() })
+                    #if APPSTORE
+                    case .accessibility, .practice: EmptyView()     // not steps of this edition
+                    #else
+                    case .accessibility: PermissionStep(
                         number: 1,
                         title: L.t("允许 Pourtype 替你按键", "Let Pourtype press keys for you"),
                         why: L.t("Pourtype 要替你一个键一个键地打字，并在打字时暂时锁住键盘鼠标，防止打到别的地方。macOS 需要你亲手允许一次。",
@@ -75,8 +101,10 @@ struct OnboardingView: View {
                         help: L.t("开关已经打开却还显示没开？把 Pourtype 的开关关掉再打开一次；还不行就在列表里选中 Pourtype，点「−」删掉，再回来点上面的按钮。",
                                   "Switched on but still shown as off? Turn Pourtype's switch off and on again. If that fails, select Pourtype in the list, click −, then use the button above again."),
                         next: { model.advance() })
-                    case 2: PermissionStep(
-                        number: 2,
+                    #endif
+                    case .screenRecording: PermissionStep(
+                        // numbered only when there is more than one permission to give
+                        number: model.edition.permissions.count > 1 ? 2 : nil,
                         title: L.t("允许 Pourtype 读取你框选的区域", "Let Pourtype read the area you select"),
                         why: L.f("只在你按 %1$@ 框选时，读取框里那一小块画面来识别文字。识别在本机完成，不上传。",
                                  "Only when you press %1$@ and drag a box, Pourtype reads that area to recognise the text. It happens on your Mac; nothing is uploaded.",
@@ -86,14 +114,17 @@ struct OnboardingView: View {
                         open: { Permissions.requestScreenRecording(); Permissions.open("Privacy_ScreenCapture") },
                         help: L.t("打开开关后，macOS 会提示「退出并重新打开」，点它就行，Pourtype 会回到这一步。",
                                   "After you switch it on, macOS offers to Quit & Reopen Pourtype. Click it; this guide comes back to this step."),
-                        next: { model.advance() })
-                    default: Practice(model: model)
+                        next: model.isLast ? model.finish : { model.advance() },
+                        nextTitle: model.isLast ? L.t("开始使用", "Start using Pourtype") : L.t("下一步", "Next"))
+                    #if !APPSTORE
+                    case .practice: Practice(model: model)
+                    #endif
                     }
                 }
                 .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
                                         removal: .move(edge: .leading).combined(with: .opacity)))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                Dots(step: model.step).padding(.bottom, 18)
+                Dots(step: model.step, count: model.steps.count).padding(.bottom, 18)
             }
         }
         .frame(width: 680, height: 540)
@@ -114,10 +145,10 @@ private struct Backdrop: View {
 }
 
 private struct Dots: View {
-    let step: Int
+    let step: Int, count: Int
     var body: some View {
         HStack(spacing: 7) {
-            ForEach(0..<4) { i in
+            ForEach(0..<count, id: \.self) { i in
                 Capsule().fill(i == step ? AnyShapeStyle(Aurora.gradient) : AnyShapeStyle(Color.secondary.opacity(0.25)))
                     .frame(width: i == step ? 22 : 7, height: 7)
             }
@@ -163,8 +194,13 @@ private struct PrimaryButton: View {
 }
 
 private struct Welcome: View {
+    let edition: Edition
     let next: () -> Void
     var body: some View {
+        if edition.types { typeAndGrab } else { grabOnly }
+    }
+
+    private var typeAndGrab: some View {
         VStack(spacing: 18) {
             Image(nsImage: AppIcon.image).resizable().frame(width: 96, height: 96)
                 .shadow(color: Color(hex: 0xA27BFF).opacity(0.35), radius: 18, y: 6)
@@ -192,17 +228,51 @@ private struct Welcome: View {
             Spacer(minLength: 8)
         }
     }
+
+    /// The Mac App Store edition: grab and history only.
+    private var grabOnly: some View {
+        VStack(spacing: 16) {
+            Image(nsImage: AppIcon.image).resizable().frame(width: 96, height: 96)
+                .shadow(color: Color(hex: 0xA27BFF).opacity(0.35), radius: 18, y: 6)
+                .padding(.top, 28)
+            Text("Pourtype").font(.system(size: 30, weight: .bold, design: .rounded))
+            Text(L.t("在屏幕上任意位置拖一个框，复制框里的文字。", "Drag a box anywhere on screen and copy the text inside."))
+                .font(.system(size: 15)).multilineTextAlignment(.center).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 14) {
+                Feature(keys: Shortcuts.get(.grab).display, title: L.t("截图识字", "Grab text"),
+                        text: L.t("拖一个框，框里的文字用 Apple 的 Vision 框架在这台 Mac 上识别，并复制到剪贴板。支持简体中文、繁体中文、英文、日文。",
+                                  "Drag a box; the text inside is recognised on this Mac with Apple's Vision framework and copied to the clipboard. Languages: Simplified Chinese, Traditional Chinese, English, Japanese."),
+                        symbol: "text.viewfinder")
+                Feature(keys: nil, title: L.t("历史记录", "History"),
+                        text: L.t("每次识别的文字都保存在本机可搜索的历史记录里，随时可以再复制。",
+                                  "Every grab is kept in a local, searchable history, ready to copy again."),
+                        symbol: "clock.arrow.circlepath")
+            }
+            .fixedSize(horizontal: false, vertical: true)   // both cards as tall as the taller one
+            .padding(.horizontal, 36).padding(.top, 6)
+            VStack(spacing: 6) {
+                Label(L.t("全部在你的 Mac 上完成，不联网、不收集任何数据。", "Everything stays on your Mac. No network, no data collected."),
+                      systemImage: "lock.shield")
+                Label(L.t("快捷键可以在设置里更换。", "You can change the shortcut in Settings."), systemImage: "command")
+            }
+            .font(.system(size: 12)).foregroundStyle(.secondary)
+            Spacer(minLength: 0)
+            PrimaryButton(title: L.t("下一步", "Next"), action: next)
+            Spacer(minLength: 8)
+        }
+    }
 }
 
 private struct Feature: View {
-    let keys: String, title: String, text: String, symbol: String
+    let keys: String?, title: String, text: String, symbol: String
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Image(systemName: symbol).font(.system(size: 18)).foregroundStyle(Aurora.gradient)
                 Text(title).font(.system(size: 15, weight: .semibold))
                 Spacer()
-                Keycap(text: keys)
+                if let keys { Keycap(text: keys) }
             }
             Text(text).font(.system(size: 12.5)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
@@ -214,15 +284,20 @@ private struct Feature: View {
 }
 
 private struct PermissionStep: View {
-    let number: Int, title: String, why: String, pane: String, granted: Bool
+    let number: Int?, title: String, why: String, pane: String, granted: Bool
     let open: () -> Void, help: String, next: () -> Void
+    var nextTitle = L.t("下一步", "Next")
     @State private var showHelp = false
     @State private var pulse = false
 
     var body: some View {
         VStack(spacing: 16) {
-            Text(L.f("第 %1$@ 步，共 2 步", "Step %1$@ of 2", "\(number)")).font(.system(size: 12, weight: .medium)).foregroundStyle(.secondary)
-                .padding(.top, 30)
+            if let number {
+                Text(L.f("第 %1$@ 步，共 2 步", "Step %1$@ of 2", "\(number)")).font(.system(size: 12, weight: .medium)).foregroundStyle(.secondary)
+                    .padding(.top, 30)
+            } else {
+                Spacer().frame(height: 30)
+            }
             Text(title).font(.system(size: 24, weight: .bold, design: .rounded)).multilineTextAlignment(.center)
             Text(why).font(.system(size: 13.5)).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 .frame(maxWidth: 520).fixedSize(horizontal: false, vertical: true)
@@ -253,7 +328,7 @@ private struct PermissionStep: View {
             }
             Spacer(minLength: 0)
             if granted {
-                PrimaryButton(title: L.t("下一步", "Next"), action: next)
+                PrimaryButton(title: nextTitle, action: next)
             } else {
                 PrimaryButton(title: L.t("打开系统设置", "Open System Settings"), action: open)
                 Button(showHelp ? L.t("收起", "Hide") : L.t("打开了还是显示没开？", "Switched on but still shown as off?")) {
@@ -288,6 +363,7 @@ private struct Status: View {
     }
 }
 
+#if !APPSTORE
 private struct Practice: View {
     @ObservedObject var model: OnboardingModel
     @State private var copied = false
@@ -400,3 +476,4 @@ struct NoPasteField: NSViewRepresentable {
         }
     }
 }
+#endif

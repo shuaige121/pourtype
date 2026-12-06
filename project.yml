@@ -50,7 +50,9 @@ targets:
       configs:
         AppStore:
           CODE_SIGN_ENTITLEMENTS: AppStore.entitlements
+          # no typing in this edition (Sources/Edition.swift): its code is behind #if !APPSTORE, and the typing HUD stays out of the bundle
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: APPSTORE
+          EXCLUDED_SOURCE_FILE_NAMES: hud.html
   PourtypeTests:
     type: bundle.unit-test
     platform: macOS

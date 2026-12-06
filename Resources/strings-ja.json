@@ -170,5 +170,15 @@
  "What could not be deleted is still in the history. %1$@": "削除できなかった項目は履歴に残っています。%1$@",
  "Recognising…": "認識しています…",
  "Cannot hold the keyboard; typing without it. Esc or ⌃⌥⌘. stops": "キーボードを固定できないため、固定せずに入力します。Esc または ⌃⌥⌘. で停止",
- "Secure Input is on (%1$@): typing without holding input. Esc or ⌃⌥⌘. stops": "セキュア入力がオンです（%1$@）。固定せずに入力します。Esc または ⌃⌥⌘. で停止"
+ "Secure Input is on (%1$@): typing without holding input. Esc or ⌃⌥⌘. stops": "セキュア入力がオンです（%1$@）。固定せずに入力します。Esc または ⌃⌥⌘. で停止",
+ "Click the shortcut to change it.": "ショートカットをクリックして変更できます。",
+ "Keep grabbed text": "取り込んだ文字を保存",
+ "Text": "テキスト",
+ "Text you grab with %1$@ shows up here.": "%1$@ で取り込んだ文字がここに表示されます。",
+ "Drag a box; the text inside is recognised on this Mac with Apple's Vision framework and copied to the clipboard. Languages: Simplified Chinese, Traditional Chinese, English, Japanese.": "ドラッグで囲むと、中の文字をこの Mac 上で Apple の Vision フレームワークが認識し、クリップボードにコピーします。対応言語：簡体字中国語、繁体字中国語、英語、日本語。",
+ "Every grab is kept in a local, searchable history, ready to copy again.": "取り込んだ文字はすべて、この Mac 上の検索できる履歴に残り、いつでもコピーし直せます。",
+ "You can change the shortcut in Settings.": "ショートカットは設定で変更できます。",
+ "Typing the clipboard into a field needs Accessibility access. Mac App Store apps may use that access only for accessibility purposes, so this edition does not include typing. The direct-download edition of Pourtype does.": "クリップボードの内容を欄に入力するには、「アクセシビリティ」へのアクセスが必要です。Mac App Store のアプリはこのアクセスをアクセシビリティの目的にしか使えないため、この版には入力機能が含まれていません。Pourtype の直接ダウンロード版には含まれています。",
+ "Open the Pourtype Website": "Pourtype の Web サイトを開く",
+ "Drag a box anywhere on screen and copy the text inside.": "画面のどこでも枠をドラッグして、枠の中の文字をコピーできます。"
 }

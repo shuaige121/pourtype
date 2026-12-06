@@ -1,3 +1,5 @@
+// Typing only: not in the Mac App Store edition (see Edition.swift).
+#if !APPSTORE
 import Foundation
 
 /// Clamps, floors, minimum sample counts and population defaults, in one place. Milliseconds unless noted.
@@ -83,3 +85,4 @@ struct TypingProfile: Codable, Equatable {
             && longPauseFraction.isFinite && (0...HabitTuning.longPauseFractionMax).contains(longPauseFraction)
     }
 }
+#endif

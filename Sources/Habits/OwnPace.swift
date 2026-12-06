@@ -1,3 +1,5 @@
+// Typing only: not in the Mac App Store edition (see Edition.swift).
+#if !APPSTORE
 import Foundation
 
 /// A learned profile set up for one typing run ("Type at my own pace").
@@ -94,3 +96,4 @@ final class ProfileStore {
         return try e.encode(p)
     }
 }
+#endif

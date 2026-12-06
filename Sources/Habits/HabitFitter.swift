@@ -1,3 +1,5 @@
+// Typing only: not in the Mac App Store edition (see Edition.swift).
+#if !APPSTORE
 import Foundation
 
 /// Fits a TypingProfile from an in-memory RawCalibration. Pure math. Whatever misses its minimum sample count is
@@ -118,3 +120,4 @@ enum HabitFitter {
         return min(max(HabitStats.percentile(samples, 0.5) / bodyMedian, 0.5), 6.0)
     }
 }
+#endif

@@ -1,3 +1,5 @@
+// Typing only: not in the Mac App Store edition (see Edition.swift).
+#if !APPSTORE
 import Foundation
 
 /// How long to hold one unit's key, and the time from its key down to the next unit's key down. Seconds.
@@ -67,3 +69,4 @@ enum HabitTiming {
         (profile.typos.correctionLatency ?? Lognormal(medianMs: 300, sigma: 0.4)).sampleMs(rng) / 1000
     }
 }
+#endif

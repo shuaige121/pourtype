@@ -170,5 +170,15 @@
  "What could not be deleted is still in the history. %1$@": "沒刪掉的記錄仍留在歷史裡。%1$@",
  "Recognising…": "正在辨識…",
  "Cannot hold the keyboard; typing without it. Esc or ⌃⌥⌘. stops": "無法鎖定鍵盤，改為直接輸入；Esc 或 ⌃⌥⌘. 停止",
- "Secure Input is on (%1$@): typing without holding input. Esc or ⌃⌥⌘. stops": "安全輸入已開啟（%1$@），不鎖定鍵盤直接輸入；Esc 或 ⌃⌥⌘. 停止"
+ "Secure Input is on (%1$@): typing without holding input. Esc or ⌃⌥⌘. stops": "安全輸入已開啟（%1$@），不鎖定鍵盤直接輸入；Esc 或 ⌃⌥⌘. 停止",
+ "Click the shortcut to change it.": "按一下快速鍵即可更換。",
+ "Keep grabbed text": "記錄擷取的文字",
+ "Text": "文字",
+ "Text you grab with %1$@ shows up here.": "用 %1$@ 擷取的文字會出現在這裡。",
+ "Drag a box; the text inside is recognised on this Mac with Apple's Vision framework and copied to the clipboard. Languages: Simplified Chinese, Traditional Chinese, English, Japanese.": "拖曳一個框，框內的文字會用 Apple 的 Vision 框架在這台 Mac 上辨識，並複製到剪貼簿。支援簡體中文、繁體中文、英文、日文。",
+ "Every grab is kept in a local, searchable history, ready to copy again.": "每次擷取的文字都會保存在本機可搜尋的歷史記錄裡，隨時可以再複製。",
+ "You can change the shortcut in Settings.": "快速鍵可以在設定裡更換。",
+ "Typing the clipboard into a field needs Accessibility access. Mac App Store apps may use that access only for accessibility purposes, so this edition does not include typing. The direct-download edition of Pourtype does.": "把剪貼簿內容輸入到欄位需要「輔助使用」權限。Mac App Store 上的 App 只能將這項權限用於輔助使用用途，所以這個版本不含輸入功能；Pourtype 的直接下載版包含此功能。",
+ "Open the Pourtype Website": "打開 Pourtype 網站",
+ "Drag a box anywhere on screen and copy the text inside.": "在螢幕上任意位置拖曳一個框，複製框內的文字。"
 }

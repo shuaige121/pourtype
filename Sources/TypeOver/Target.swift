@@ -1,3 +1,5 @@
+// Typing only: not in the Mac App Store edition (see Edition.swift).
+#if !APPSTORE
 import AppKit
 import Carbon
 
@@ -112,11 +114,6 @@ func holeFor(_ f: Focus, screen: CGRect) -> (rect: CGRect, radius: CGFloat)? {
     return nil
 }
 
-func cgFrame(_ r: NSRect) -> CGRect {
-    let ph = NSScreen.screens.first?.frame.height ?? r.height
-    return CGRect(x: r.minX, y: ph - r.maxY, width: r.width, height: r.height)
-}
-
 func iconDataURL(_ icon: NSImage?) -> String? {
     guard let icon = icon else { return nil }
     let px = 96
@@ -162,3 +159,4 @@ func frontWindowOwner() -> pid_t? {
     }
     return nil
 }
+#endif

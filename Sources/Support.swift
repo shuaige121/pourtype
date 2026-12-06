@@ -56,6 +56,7 @@ enum L {
 enum Prefs {
     private static let d = UserDefaults.standard
 
+    #if !APPSTORE
     static func pace(_ mode: String) -> Pace {
         var p = mode == "slow" ? Pace(cps: 15, rand: 0.45) : Pace(cps: 40, rand: 0.3)
         if d.object(forKey: "pace.\(mode).cps") != nil { p.cps = d.double(forKey: "pace.\(mode).cps") }
@@ -85,6 +86,7 @@ enum Prefs {
     }
     static let linkTypingKey = "automation.typeFromLinks"
     static func linkTyping(in defaults: UserDefaults) -> Bool { defaults.object(forKey: linkTypingKey) as? Bool ?? false }
+    #endif
 
     static var historyEnabled: Bool {
         get { d.object(forKey: "history.enabled") as? Bool ?? true }
@@ -109,13 +111,17 @@ enum Prefs {
 // MARK: - permissions
 
 enum Permissions {
+    #if !APPSTORE
     static var accessibility: Bool { AXIsProcessTrusted() }
+    #endif
     static var screenRecording: Bool { CGPreflightScreenCaptureAccess() }
 
+    #if !APPSTORE
     static func requestAccessibility() {
         let key = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
         _ = AXIsProcessTrustedWithOptions([key: true] as CFDictionary)
     }
+    #endif
 
     static func requestScreenRecording() { _ = CGRequestScreenCaptureAccess() }
 
@@ -242,6 +248,20 @@ final class Toast {
         p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
         return p
     }
+}
+
+// MARK: - small shared helpers
+
+/// AppKit's bottom-left screen coordinates to CG's top-left ones (the first screen's height).
+func cgFrame(_ r: NSRect) -> CGRect {
+    let ph = NSScreen.screens.first?.frame.height ?? r.height
+    return CGRect(x: r.minX, y: ph - r.maxY, width: r.width, height: r.height)
+}
+
+func json(_ v: Any) -> String {
+    guard JSONSerialization.isValidJSONObject([v]),
+          let d = try? JSONSerialization.data(withJSONObject: [v]), let s = String(data: d, encoding: .utf8) else { return "null" }
+    return String(s.dropFirst().dropLast())
 }
 
 // MARK: - our icon as Finder and the Dock show it (from AppIcon.icon); NSApp.applicationIconImage

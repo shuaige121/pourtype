@@ -1,3 +1,5 @@
+// Typing only: not in the Mac App Store edition (see Edition.swift).
+#if !APPSTORE
 import Foundation
 
 // The typing-habit model ("Type at my own pace"): fitted from how the user types a passage in
@@ -69,3 +71,4 @@ enum HabitStats {
         return Lognormal(medianMs: p50, sigma: max(0, log(p75 / p25) / 1.34898))
     }
 }
+#endif

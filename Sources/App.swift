@@ -1,16 +1,19 @@
 import AppKit
 import SwiftUI
+#if !APPSTORE
 import WebKit
+#endif
 import Carbon
 
 // Menu-bar app. cmd-shift-V types the clipboard behind a veil that holds the keyboard and
 // mouse; cmd-shift-C reads the text in a dragged box; both land in a local history.
+// The Mac App Store edition has no typing (Edition.swift): cmd-shift-C and the history only.
 
 @main
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     static func main() {
         if CommandLine.arguments.contains("--probe") { Probe.run() }
-        if CommandLine.arguments.contains("--hud-check") { HudCheck.run() }
+        if CommandLine.arguments.contains("--hud-check") { HudCheck.run() }   // the typing HUD; reports its absence in the App Store edition
         if let i = CommandLine.arguments.firstIndex(of: "--render-ui"), i + 1 < CommandLine.arguments.count {
             UIRender.run(dir: CommandLine.arguments[i + 1])
         }
@@ -28,8 +31,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let settings = SettingsModel()
     private var picker: RegionPicker?
     private var grabbing = false             // from the box being drawn until its text is on the clipboard
+    #if APPSTORE
+    private var busy: Bool { picker != nil }
+    private var plainRunning: Bool { false }
+    #else
     private var plain: PlainSession?         // the fallback typing (Secure Input), no veil
     private var busy: Bool { TypeSessionTracker.running || plain != nil || picker != nil }
+    private var plainRunning: Bool { plain != nil }
+    #endif
 
     func applicationDidFinishLaunching(_ n: Notification) {
         // never shown (accessory app); gives the windows ⌘C, ⌘V, ⌘W, ⌘Q… Also under the unit tests, which check it.
@@ -60,24 +69,44 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                                      forEventClass: AEEventClass(kInternetEventClass),
                                                      andEventID: AEEventID(kAEGetURL))
         // first run (or a run interrupted by "Quit & Reopen" while granting): the guide
+        #if APPSTORE
+        if !UserDefaults.standard.bool(forKey: "onboarding.done") { openWelcome() }
+        #else
         if !UserDefaults.standard.bool(forKey: "onboarding.done") || !Permissions.accessibility { openWelcome() }
+        #endif
         if !settings.typeHotkeyOK || !settings.grabHotkeyOK {
             Toast.shared.show(L.t("快捷键被别的 App 占用，可在设置里更换，或从菜单栏使用", "A shortcut is taken by another app: change it in Settings, or use the menu bar"),
                               seconds: 4, warn: true)
         }
     }
 
+    /// The edition's shortcuts (Edition.shortcuts), in its order; one it has not got stays "OK".
     private func registerHotkeys() {
         let hk = HotKeys.shared
         hk.unregisterAll()
-        func reg(_ a: Action, _ f: @escaping () -> Void) -> Bool {
+        var ok: [Action: Bool] = [:]
+        for a in Edition.current.shortcuts {
             let sc = Shortcuts.get(a)
-            return hk.register(a.hotKeyID, key: sc.keyCode, modifiers: sc.modifiers, f)
+            ok[a] = hk.register(a.hotKeyID, key: sc.keyCode, modifiers: sc.modifiers) { [weak self] in self?.perform(a) }
         }
-        settings.typeHotkeyOK = reg(.type) { [weak self] in self?.typeClipboard(mode: "normal") }
-        settings.grabHotkeyOK = reg(.grab) { [weak self] in self?.grab() }
-        settings.slowHotkeyOK = reg(.slow) { [weak self] in self?.typeClipboard(mode: "slow") }
+        settings.typeHotkeyOK = ok[.type] ?? true
+        settings.grabHotkeyOK = ok[.grab] ?? true
+        settings.slowHotkeyOK = ok[.slow] ?? true
+        #if !APPSTORE
         hk.register(4, key: 47, modifiers: controlKey | optionKey | cmdKey) { [weak self] in self?.stopPlain() }
+        #endif
+    }
+
+    private func perform(_ a: Action) {
+        switch a {
+        case .grab: grab()
+        #if APPSTORE
+        case .type, .slow: break                 // not registered in this edition
+        #else
+        case .type: typeClipboard(mode: "normal")
+        case .slow: typeClipboard(mode: "slow")
+        #endif
+        }
     }
 
     // MARK: menu
@@ -91,28 +120,39 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             i.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
             menu.addItem(i)
         }
-        if plain != nil {
-            item(L.t("停止输入", "Stop Typing"), ".", [.control, .option, .command], #selector(stopPlainAction), "stop.circle")
-            menu.addItem(.separator())
+        for entry in Edition.current.statusMenu(plainRunning: plainRunning) {
+            switch entry {
+            #if APPSTORE
+            case .stopTyping, .typeClipboard: break   // never listed in this edition
+            #else
+            case .stopTyping:
+                item(L.t("停止输入", "Stop Typing"), ".", [.control, .option, .command], #selector(stopPlainAction), "stop.circle")
+            case .typeClipboard:
+                let t = Shortcuts.get(.type)
+                item(L.t("打出剪贴板", "Type Clipboard"), t.key.count == 1 ? t.key.lowercased() : "", t.menuModifiers, #selector(typeAction), "keyboard")
+            #endif
+            case .grab:
+                let g = Shortcuts.get(.grab)
+                item(L.t("截图识字", "Grab Text"), g.key.count == 1 ? g.key.lowercased() : "", g.menuModifiers, #selector(grabAction), "text.viewfinder")
+            case .history: item(L.t("历史记录…", "History…"), "", [], #selector(historyAction), "clock.arrow.circlepath")
+            case .settings: item(L.t("设置…", "Settings…"), ",", [.command], #selector(settingsAction), "gearshape")
+            case .welcome: item(L.t("使用指南…", "Getting Started…"), "", [], #selector(welcomeAction), "questionmark.circle")
+            case .separator: menu.addItem(.separator())
+            case .quit:
+                let quit = NSMenuItem(title: L.t("退出", "Quit"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+                menu.addItem(quit)
+            }
         }
-        let t = Shortcuts.get(.type), g = Shortcuts.get(.grab)
-        item(L.t("打出剪贴板", "Type Clipboard"), t.key.count == 1 ? t.key.lowercased() : "", t.menuModifiers, #selector(typeAction), "keyboard")
-        item(L.t("截图识字", "Grab Text"), g.key.count == 1 ? g.key.lowercased() : "", g.menuModifiers, #selector(grabAction), "text.viewfinder")
-        item(L.t("历史记录…", "History…"), "", [], #selector(historyAction), "clock.arrow.circlepath")
-        menu.addItem(.separator())
-        item(L.t("设置…", "Settings…"), ",", [.command], #selector(settingsAction), "gearshape")
-        item(L.t("使用指南…", "Getting Started…"), "", [], #selector(welcomeAction), "questionmark.circle")
-        menu.addItem(.separator())
-        let quit = NSMenuItem(title: L.t("退出", "Quit"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        menu.addItem(quit)
     }
 
+    #if !APPSTORE
     @objc private func typeAction() { afterMenuCloses { self.typeClipboard(mode: "normal") } }
+    @objc private func stopPlainAction() { stopPlain() }
+    #endif
     @objc private func grabAction() { afterMenuCloses { self.grab() } }
     @objc private func historyAction() { openHistory() }
     @objc private func settingsAction() { openSettings() }
     @objc private func welcomeAction() { openWelcome() }
-    @objc private func stopPlainAction() { stopPlain() }
 
     /// The menu was in front; give the previous app its focus back before typing into it.
     private func afterMenuCloses(_ f: @escaping () -> Void) {
@@ -122,11 +162,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // pourtype://type, pourtype://type-slow, pourtype://grab, pourtype://history (automation, tests)
     @objc private func handleURL(_ e: NSAppleEventDescriptor, _ r: NSAppleEventDescriptor) {
         guard let s = e.paramDescriptor(forKeyword: keyDirectObject)?.stringValue, let u = URL(string: s) else { return }
-        switch LinkCommand.parse(u, typingAllowed: Prefs.linkTyping) {
+        #if APPSTORE
+        let command = LinkCommand.parse(u, typingAllowed: false)
+        #else
+        let command = LinkCommand.parse(u, typingAllowed: Prefs.linkTyping)
+        #endif
+        switch command {
+        #if APPSTORE
+        case .type, .typeRefused: break           // parse() returns neither in this edition
+        #else
         case .type(let mode): typeClipboard(mode: mode)
         case .typeRefused:
             Toast.shared.show(L.t("已忽略一个要求打字的链接（可在「设置 › 通用」里允许）", "Ignored a link that asked Pourtype to type (Settings › General can allow it)"),
                               seconds: 3, warn: true)
+        #endif
         case .grab: grab()
         case .history: openHistory()
         case .settings: openSettings()
@@ -138,16 +187,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// pourtype://status -> Application Support/<bundle id>/status.json (for scripts and tests).
     private func writeStatus() {
+        #if APPSTORE
+        let d: [String: Any] = ["screenRecording": Permissions.screenRecording, "grabHotkey": settings.grabHotkeyOK,
+                                "pid": Int(getpid()), "time": ISO8601DateFormatter().string(from: Date())]
+        #else
         let d: [String: Any] = ["accessibility": Permissions.accessibility, "screenRecording": Permissions.screenRecording,
                                 "typeHotkey": settings.typeHotkeyOK, "grabHotkey": settings.grabHotkeyOK,
                                 "slowHotkey": settings.slowHotkeyOK, "pid": Int(getpid()),
                                 "time": ISO8601DateFormatter().string(from: Date())]
+        #endif
         let dir = HistoryStore.shared.dir.deletingLastPathComponent()
         try? json(d).data(using: .utf8)?.write(to: dir.appendingPathComponent("status.json"), options: .atomic)
     }
 
-    // MARK: typing
+    // MARK: typing (not in the Mac App Store edition)
 
+    #if !APPSTORE
     func typeClipboard(mode: String) {
         let text = NSPasteboard.general.string(forType: .string) ?? ""
         type(text, mode: mode)
@@ -251,6 +306,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func stopPlain() {
         plain?.stop("stop")
     }
+    #endif
 
     // MARK: grabbing
 
@@ -320,7 +376,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func openHistory() {
         HistoryStore.shared.prune()
         if historyWindow == nil {
+            #if APPSTORE
+            let view = HistoryView(store: .shared)
+            #else
             let view = HistoryView(store: .shared) { [weak self] text in self?.typeFromHistory(text) }
+            #endif
             let w = NSWindow(contentViewController: NSHostingController(rootView: view))
             w.title = L.t("历史记录", "History")
             w.setContentSize(NSSize(width: 820, height: 520))
@@ -332,12 +392,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         historyWindow?.makeKeyAndOrderFront(nil)
     }
 
+    #if !APPSTORE
     /// Hide our window so the app the user was in comes back, then type into it.
     private func typeFromHistory(_ text: String) {
         historyWindow?.orderOut(nil)
         NSApp.hide(nil)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { self.type(text, mode: "normal") }
     }
+    #endif
 
     func openWelcome() {
         if welcomeWindow == nil {
@@ -376,7 +438,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 }
 
+#if !APPSTORE
 enum TypeSessionTracker { static var running = false }
+#endif
 
 /// What a pourtype:// link asks for. Any app or web page can open one, so a link that would type the
 /// clipboard into the front app is refused unless the user allowed it (Prefs.linkTyping). The others type
@@ -384,7 +448,9 @@ enum TypeSessionTracker { static var running = false }
 enum LinkCommand: Equatable {
     case type(mode: String), typeRefused, grab, history, settings, welcome, status
 
-    static func parse(_ url: URL, typingAllowed: Bool) -> LinkCommand? {
+    /// An edition without typing does not know the typing links: they do nothing there, not even a toast.
+    static func parse(_ url: URL, typingAllowed: Bool, edition: Edition = .current) -> LinkCommand? {
+        if !edition.types, url.host == "type" || url.host == "type-slow" { return nil }
         switch url.host {
         case "type": return typingAllowed ? .type(mode: "normal") : .typeRefused
         case "type-slow": return typingAllowed ? .type(mode: "slow") : .typeRefused
@@ -399,8 +465,19 @@ enum LinkCommand: Equatable {
 }
 
 /// `Pourtype --probe`: what this build may do here (sandbox, permissions, event taps), then exit.
-/// Creates taps disabled and destroys them at once; never holds input.
+/// Creates taps disabled and destroys them at once; never holds input. The App Store edition has no typing,
+/// so it reports only the sandbox and Screen Recording (no Accessibility or event-tap call).
 enum Probe {
+    #if APPSTORE
+    static func run() -> Never {
+        let d: [String: Any] = [
+            "sandboxed": ProcessInfo.processInfo.environment["APP_SANDBOX_CONTAINER_ID"] != nil,
+            "screenCapture": CGPreflightScreenCaptureAccess(),
+        ]
+        print(json(d))
+        exit(0)
+    }
+    #else
     static func run() -> Never {
         func tap(_ loc: CGEventTapLocation, _ opt: CGEventTapOptions) -> Bool {
             guard let t = CGEvent.tapCreate(tap: loc, place: .headInsertEventTap, options: opt,
@@ -430,8 +507,18 @@ enum Probe {
         print(json(d))
         exit(0)
     }
+    #endif
 }
 
+#if APPSTORE
+/// The App Store edition has no typing HUD (hud.html is not in its bundle).
+enum HudCheck {
+    static func run() -> Never {
+        print(json(["hud": "absent", "sandboxed": ProcessInfo.processInfo.environment["APP_SANDBOX_CONTAINER_ID"] != nil]))
+        exit(1)
+    }
+}
+#else
 /// `Pourtype --hud-check`: load the HUD in an offscreen web view and report whether its script
 /// ran (it posts "loaded"). Settles whether the sandboxed build can show the HUD.
 final class HudCheck: NSObject, WKScriptMessageHandler {
@@ -460,6 +547,7 @@ final class HudCheck: NSObject, WKScriptMessageHandler {
         exit(0)
     }
 }
+#endif
 
 /// `Pourtype --render-ui DIR`: draw the windows offscreen into PNGs (light and dark) for design
 /// review, without showing anything. POURTYPE_LANG=en|zh picks the language.
@@ -472,32 +560,38 @@ final class HudCheck: NSObject, WKScriptMessageHandler {
         let store = HistoryStore(dir: tmp)
         let receipt = L.t("收据编号 R-7731 · 2026年10月6日\n桌面台灯 ×1    S$ 39.90\n退货期限：14 天内",
                           "Receipt R-7731 · 6 Oct 2026\nDesk lamp x1    S$ 39.90\nReturns accepted within 14 days")
-        let samples: [(HistoryItem.Kind, String, String, Double)] = [
+        var samples: [(HistoryItem.Kind, String, String, Double)] = [
             (.grab, L.t("访客 Wi-Fi：Studio-Guest · 密码见前台卡片", "Wi-Fi: Studio-Guest · password on the card at the front desk"), L.t("照片", "Photos"), 26 * 3600),
             (.typed, L.t("订单 A-20481：已申请补发，照片已附上。", "Order A-20481: replacement requested, photos attached."), L.t("邮件", "Mail"), 5 * 3600),
             (.grab, L.t("会议改到周四下午 3 点，4B 会议室，请带上第三季度的数据。", "Meeting moved to Thursday 3 pm, room 4B. Please bring the Q3 numbers."), L.t("预览", "Preview"), 3 * 3600),
             (.typed, L.t("你好，订单 A-20481 的台灯收到时底座有裂痕。\n照片已附上，麻烦补发一个，或者给我退货标签。\n谢谢！林晓",
                          "Hi, the desk lamp from order A-20481 arrived with a cracked base.\nPhotos are attached. Could you send a replacement, or a return label?\nThanks, Alex"), "Safari", 25 * 60),
         ]
+        if !Edition.current.types { samples.removeAll { $0.0 == .typed } }      // grabs only where nothing types
         for (kind, text, app, ago) in samples {
             store.add(HistoryItem(kind: kind, text: text, date: Date().addingTimeInterval(-ago), app: app))
         }
         store.add(HistoryItem(kind: .grab, text: receipt, date: Date().addingTimeInterval(-6 * 60), app: "Safari"), png: receiptPNG(receipt))
         var shots: [(String, AnyView, NSSize)] = []
-        for step in 0...3 {
+        let last = Edition.current.onboarding.count - 1
+        for step in 0...last {
             let m = OnboardingModel()
             m.freeze(accessibility: false, screenRecording: false)
             m.step = step
             shots.append(("welcome-\(step)", AnyView(OnboardingView(model: m)), NSSize(width: 680, height: 540)))
-            if step == 3 {
+            if step == last {
+                // the last step once everything is allowed (and, with typing, the practice done)
                 let done = OnboardingModel()
                 done.freeze(accessibility: true, screenRecording: true)
-                done.step = 3
+                done.step = last
+                #if !APPSTORE
                 done.practice = done.sample
-                shots.append(("welcome-3-done", AnyView(OnboardingView(model: done)), NSSize(width: 680, height: 540)))
+                #endif
+                shots.append(("welcome-\(last)-done", AnyView(OnboardingView(model: done)), NSSize(width: 680, height: 540)))
             }
         }
-        shots.append(("settings", AnyView(SettingsView(model: SettingsModel())), NSSize(width: 520, height: 760)))
+        // the App Store edition's settings are drawn whole (its typing note makes them longer than 760)
+        shots.append(("settings", AnyView(SettingsView(model: SettingsModel())), NSSize(width: 520, height: Edition.current.types ? 760 : 960)))
         shots.append(("history", AnyView(HistoryView(store: store, onType: { _ in }, initialSelection: store.items.first?.id)),
                       NSSize(width: 860, height: 540)))
         for appearance in [NSAppearance.Name.aqua, .darkAqua] {
